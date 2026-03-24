@@ -1,0 +1,138 @@
+/* Scoped to .ai-avatar-wrapper to prevent global leaks, 
+   but maintaining the logic of the provided snippet */
+
+.ai-avatar-wrapper {
+  --primary: #1089D3;
+  --secondary: #12B1D1;
+  --bg-page: #E0E5EC;
+  --bg-light: #F4F7FB;
+  --white: #FFFFFF;
+  --text: #000000;
+  --muted: #AAAAAA;
+  --dot-color: #12B1D1;
+  
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg-page);
+  font-family: 'Segoe UI', sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 20px; /* Optional rounded corners for the container */
+}
+
+/* Subtle grain */
+.ai-avatar-wrapper .noise {
+  position: absolute;
+  inset: 0;
+  opacity: .04;
+  pointer-events: none;
+  z-index: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Blinking Dots */
+.ai-avatar-wrapper .particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.ai-avatar-wrapper .particle {
+  position: absolute;
+  background: var(--dot-color);
+  border-radius: 50%;
+  box-shadow: 0 0 12px var(--dot-color);
+  opacity: 0;
+  animation: blink-dot var(--duration) ease-in-out infinite;
+  animation-delay: var(--delay);
+}
+
+/* Avatar Stage */
+.ai-avatar-wrapper .stage {
+  position: relative;
+  width: 300px;
+  height: 300px;
+  z-index: 3;
+  animation: float 7s ease-in-out infinite;
+}
+
+/* Core Orb */
+.ai-avatar-wrapper .core-orb {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 15% 20%, var(--primary), transparent 60%),
+    radial-gradient(circle at 85% 15%, var(--secondary), transparent 60%),
+    radial-gradient(circle at 80% 85%, var(--primary), transparent 60%),
+    radial-gradient(circle at 20% 80%, var(--secondary), transparent 60%),
+    linear-gradient(135deg, #FFFFFF, var(--bg-light));
+  background-size: 200% 200%;
+  box-shadow:
+    inset -10px -10px 30px rgba(0,0,0,.04),
+    inset 10px 10px 25px rgba(255,255,255,.9),
+    0 20px 40px rgba(16,137,211,.15);
+  animation: shift-gradient 9s ease infinite alternate;
+}
+
+.ai-avatar-wrapper .shine {
+  position: absolute;
+  top: 12%;
+  left: 18%;
+  width: 38%;
+  height: 24%;
+  border-radius: 50%;
+  background: linear-gradient(180deg, rgba(255,255,255,.95), transparent);
+  filter: blur(9px);
+  transform: rotate(-45deg);
+  z-index: 4;
+}
+
+/* Eyes */
+.ai-avatar-wrapper .face {
+  position: absolute;
+  z-index: 5;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  gap: 45px;
+}
+
+.ai-avatar-wrapper .eye {
+  width: 30px;
+  height: 65px;
+  background: var(--white);
+  border-radius: 999px;
+  box-shadow: 0 0 22px 3px rgba(255,255,255,.9);
+  animation: blink-eye 4.5s infinite;
+}
+
+/* Animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+}
+
+@keyframes shift-gradient {
+  0% { background-position: 0% 0%; }
+  100% { background-position: 100% 100%; }
+}
+
+@keyframes blink-eye {
+  0%, 46%, 54%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(.08); }
+}
+
+@keyframes blink-dot {
+  0%   { opacity: 0;    transform: scale(0.4) translateY(0); }
+  35%  { opacity: 0.94; transform: scale(1.4) translateY(-7px); }
+  70%  { opacity: 0.45; transform: scale(0.9) translateY(-4px); }
+  100% { opacity: 0;    transform: scale(0.4) translateY(-10px); }
+}

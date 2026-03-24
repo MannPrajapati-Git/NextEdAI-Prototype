@@ -1,0 +1,18 @@
+.chatbot-page-wrapper {
+  width: 100%;
+  height: calc(100vh - 70px);
+  background: linear-gradient(135deg, #e0e5ec 0%, #d0d7e8 100%);
+  overflow: hidden;
+}
+
+@media (max-width: 768px) {
+  .chatbot-page-wrapper {
+    height: calc(100vh - 60px);
+  }
+}
+
+@media (max-width: 480px) {
+  .chatbot-page-wrapper {
+    height: calc(100vh - 50px);
+  }
+}

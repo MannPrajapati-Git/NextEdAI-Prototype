@@ -1,0 +1,385 @@
+.signup-section {
+  width: 100%;
+  min-height: 100vh;
+  background: #f4f7fb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 120px 24px 60px; /* Top padding accounts for navbar */
+}
+
+/* Ensure body scroll isn't blocked by styles elsewhere, but purely file-specific fix here: */
+.signup-section {
+  overflow-x: hidden;
+}
+
+.signup-container {
+  width: 100%;
+  max-width: 1200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+}
+
+.signup-header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.signup-title {
+  font-size: 48px;
+  font-weight: 800;
+  color: #000000;
+  margin-bottom: 12px;
+}
+
+.signup-subtitle {
+  font-size: 18px;
+  color: #aaaaaa;
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+.signup-cards-wrapper {
+  display: flex;
+  gap: 40px;
+  width: 100%;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.signup-card {
+  background: #ffffff;
+  border-radius: 24px;
+  padding: 40px;
+  width: 100%;
+  max-width: 450px;
+  box-shadow: 0 16px 48px rgba(16, 137, 211, 0.12);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.signup-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 60px rgba(16, 137, 211, 0.2);
+}
+
+.card-icon {
+  width: 60px;
+  height: 60px;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(16, 137, 211, 0.1);
+  border-radius: 16px;
+  color: #1089d3;
+  margin-top: 10px; /* Slight offset from top accent */
+}
+
+.card-title {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 32px;
+  color: #000000;
+}
+
+.form-group {
+  margin-bottom: 24px;
+  width: 100%;
+}
+
+.form-label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: #000000;
+  margin-bottom: 8px;
+}
+
+.form-input {
+  width: 100%;
+  padding: 16px;
+  border: 2px solid #e0e5ec;
+  border-radius: 12px;
+  font-size: 16px;
+  color: #000000;
+  transition: all 0.2s ease;
+  background: #f9fbfd;
+  font-family: inherit;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: #1089d3;
+  background: #ffffff;
+  box-shadow: 0 0 0 4px rgba(16, 137, 211, 0.1);
+}
+
+.signup-button {
+  width: 100%;
+  background: linear-gradient(135deg, #1089d3 0%, #12b1d1 100%);
+  color: #ffffff;
+  border: none;
+  padding: 16px;
+  font-size: 16px;
+  font-weight: 700;
+  border-radius: 12px;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+  margin-top: auto; /* Push to bottom for alignment */
+  box-shadow: 0 8px 20px rgba(16, 137, 211, 0.25);
+}
+
+.signup-button:hover {
+  transform: scale(1.02);
+  box-shadow: 0 12px 28px rgba(16, 137, 211, 0.35);
+}
+
+.signup-button:active {
+  transform: scale(0.98);
+}
+
+.brand-highlight {
+  background: linear-gradient(135deg, #1089d3 0%, #12b1d1 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Responsive */
+@media (max-width: 968px) {
+  .signup-cards-wrapper {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .signup-card {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .signup-section {
+    padding: 100px 20px 40px;
+  }
+
+  .signup-title {
+    font-size: 36px;
+  }
+
+  .signup-card {
+    padding: 32px;
+  }
+}
+
+/* Clean Divider for Educational Section */
+.section-divider {
+  display: flex;
+  align-items: center;
+  margin: 32px 0 24px;
+  color: #94a3b8;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  width: 100%;
+}
+
+.section-divider::before,
+.section-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #e2e8f0;
+}
+
+.section-divider span {
+  padding: 0 16px;
+}
+
+/* --- New Styles for Selection & Single Form Views --- */
+
+.selection-card {
+  cursor: pointer;
+  text-align: center;
+  align-items: center;
+  border: 2px solid transparent;
+}
+
+.selection-card:hover {
+  border-color: #1089d3;
+}
+
+.large-icon {
+  width: 100px;
+  height: 100px;
+  background: rgba(16, 137, 211, 0.05);
+  border-radius: 50%;
+}
+
+.large-icon svg {
+  width: 48px;
+  height: 48px;
+}
+
+.card-description {
+  color: #666;
+  margin-bottom: 24px;
+  line-height: 1.5;
+}
+
+.selection-btn {
+  margin-top: auto;
+  background: white;
+  color: #1089d3;
+  border: 2px solid #1089d3;
+  box-shadow: none;
+}
+
+.selection-btn:hover {
+  background: #1089d3;
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 16px rgba(16, 137, 211, 0.2);
+}
+
+.back-link {
+  background: none;
+  border: none;
+  color: #1089d3;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 16px;
+  margin-top: 10px;
+  display: inline-flex;
+  align-items: center;
+  transition: transform 0.2s;
+}
+
+.back-link:hover {
+  transform: translateX(-5px);
+}
+
+.single-card-view {
+  justify-content: center;
+}
+
+.full-width-card {
+  max-width: 550px; /* Slightly wider for form inputs */
+}
+
+/* Two-column form row */
+.form-row {
+  display: flex;
+  gap: 20px;
+  width: 100%;
+}
+
+.form-group.half {
+  flex: 1;
+}
+
+@media (max-width: 600px) {
+  .form-row {
+    flex-direction: column;
+    gap: 0;
+  }
+}
+
+/* --- Split Screen Signup Layout --- */
+.split-signup-container {
+  display: flex;
+  width: 100%;
+  max-width: 1000px;
+  background: white;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 16px 48px rgba(16, 137, 211, 0.15);
+  margin: 0 auto;
+}
+
+.split-left-pane {
+  flex: 1;
+  padding: 50px 40px;
+  background: white;
+  display: flex;
+  flex-direction: column;
+}
+
+.split-right-pane {
+  flex: 1;
+  padding: 50px 40px;
+  background: linear-gradient(135deg, #1089d3 0%, #12b1d1 100%);
+  color: white;
+  display: flex;
+  flex-direction: column;
+}
+
+.split-left-pane h2 {
+  color: #1089d3;
+  margin-bottom: 25px;
+  font-size: 24px;
+}
+
+.split-right-pane h2 {
+  color: white;
+  margin-bottom: 25px;
+  font-size: 24px;
+}
+
+.split-right-pane .form-label {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.split-right-pane .form-input {
+  background: rgba(255, 255, 255, 0.1) !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  color: white !important;
+}
+
+.split-right-pane .form-input::placeholder {
+  color: rgba(255, 255, 255, 0.6) !important;
+}
+
+.split-right-pane .form-input:focus {
+  background: rgba(255, 255, 255, 0.15) !important;
+  border-color: white !important;
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.1) !important;
+}
+
+.split-right-pane .signup-button {
+  background: white;
+  color: #1089d3;
+  margin-top: 20px;
+}
+
+.split-right-pane .signup-button:hover {
+  background: #f0f8ff;
+  transform: scale(1.02);
+}
+
+.split-right-pane .notice-checkbox-group {
+  background: rgba(255, 255, 255, 0.1) !important;
+  border-left: 4px solid white !important;
+}
+
+.split-right-pane .notice-checkbox-group label {
+  color: white !important;
+}
+
+@media (max-width: 768px) {
+  .split-signup-container {
+    flex-direction: column;
+  }
+  .split-left-pane, .split-right-pane {
+    padding: 30px 20px;
+  }
+}

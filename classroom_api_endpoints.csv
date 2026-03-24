@@ -1,0 +1,41 @@
+BASE API URL,,,,
+http://localhost:5000,,,,
+,,,,
+,,,,
+!!! CRITICAL NOTE !!!,,,,
+"In the table below, ':something' means it is a placeholder. DO NOT type the ':' in Postman. Replace the whole thing with the actual value.",,,,
+,,,,
+API LIST,,,,
+API ENDPOINT,METHOD,PURPOSE,FIELDS / PARAMETERS,ACTUAL POSTMAN URL EXAMPLE
+/api/classroom/create,POST,Teacher creates a new classroom,"{ subject, classGrade, division, teacherEmail, teacherName }",http://localhost:5000/api/classroom/create
+/api/classroom/teacher/:teacherEmail,GET,Fetch all classrooms of a teacher,teacherEmail (Actual email address),http://localhost:5000/api/classroom/teacher/mann12@gmail.com
+/api/classroom/student/:studentEmail,GET,Fetch enrolled classrooms of a student,studentEmail (Actual email address),http://localhost:5000/api/classroom/student/student@test.com
+/api/classroom/:id,GET,Get single classroom details,id (MongoDB Classroom ID),http://localhost:5000/api/classroom/65db123...
+/api/classroom/:id,DELETE,Permanently delete a classroom,"id (Path), { teacherEmail } (Body)",http://localhost:5000/api/classroom/65db123...
+/api/classroom/join,POST,Student joins a classroom,"{ code, studentEmail, studentName }",http://localhost:5000/api/classroom/join
+/api/classroom/leave,POST,Student leaves a classroom,"{ classroomId, studentEmail }",http://localhost:5000/api/classroom/leave
+/api/post/create,POST,Teacher creates a post,"{ classroomId, title, description, videoLink, files, teacherName }",http://localhost:5000/api/post/create
+/api/post/classroom/:classroomId,GET,Fetch posts for a classroom,classroomId (MongoDB Classroom ID),http://localhost:5000/api/post/classroom/65db123...
+/api/post/:id,PUT,Teacher updates an existing post,"id (Path), { title, description, videoLink, files } (Body)",http://localhost:5000/api/post/65db123...
+/api/post/:id,DELETE,Soft-delete a post,"id (Path), { deletedBy } (Body)",http://localhost:5000/api/post/65db123...
+,,,,
+,,,,
+DETAILED POSTMAN TESTING GUIDE,,,,
+How to test GET APIs,,,,
+"1. Set the dropdown to 'GET'.",,,,
+"2. Enter the URL. DO NOT USE COLON (:).",,,,
+"CORRECT: http://localhost:5000/api/classroom/teacher/mann12@gmail.com",,,,
+"WRONG:   http://localhost:5000/api/classroom/teacher/:mann12@gmail.com (DO NOT USE THIS)",,,,
+"3. Click 'Send'.",,,,
+,,,,
+How to test POST / PUT APIs (With JSON Data),,,,
+1.,Set method to 'POST' or 'PUT',,,,
+2.,Enter the URL,,,,
+3.,Click 'Body' -> 'raw' -> 'JSON',,,,
+4.,"Enter your data: {""subject"": ""Maths"", ...}",,,,
+5.,Click 'Send',,,,
+,,,,
+Common Troubleshooting,,,,
+Empty Array [],"If you see 'classrooms: []', it means the email you used exists but hasn't created any classes yet OR you used a colon (:) in the URL.",,,,
+404 Not Found,"The URL path is typed incorrectly or the ID doesn't exist.",,,,
+500 Server Error,"The backend crashed. Check the terminal where 'nodemon' is running for logs.",,,,

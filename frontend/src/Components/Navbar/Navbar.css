@@ -1,0 +1,354 @@
+body {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  width: 100%;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto",
+    "Helvetica", "Arial", sans-serif;
+  background: #e0e5ec;
+  overflow-x: hidden;
+}
+
+/* Navbar container */
+.navbar-container {
+  width: 100%;
+  background: linear-gradient(180deg, #ffffff 0%, #ffffff 100%);
+  box-shadow: 0 4px 20px rgba(16, 137, 211, 0.08);
+  border-radius: 0 0 20px 20px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+/* Navbar inner */
+.navbar {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 200px 1fr 200px; /* Fixed side widths, flexible center */
+  align-items: center;
+  padding: 20px 40px;
+}
+
+/* Ensure centering of links */
+.nav-links {
+  display: flex;
+  align-items: center;
+  justify-content: center; /* Center the links in the middle column */
+  gap: 40px;
+  list-style: none;
+}
+
+/* Align button to the right */
+.navbar-auth-button {
+  justify-self: end; /* Push button to the far right of its column */
+  background: linear-gradient(135deg, #1089d3 0%, #12b1d1 100%);
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 600;
+  padding: 12px 32px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 4px 12px rgba(16, 137, 211, 0.2);
+  white-space: nowrap; /* Prevent text wrapping */
+}
+
+/* Logo section */
+.logo-section {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+}
+
+.logo-icon {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.logo-text {
+  font-size: 24px;
+  font-weight: 700;
+  background: linear-gradient(135deg, #1089d3 0%, #12b1d1 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -0.5px;
+}
+
+/* Desktop nav links */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  list-style: none;
+}
+
+.nav-link {
+  position: relative;
+  font-size: 16px;
+  font-weight: 500;
+  color: #000000;
+  text-decoration: none;
+  padding: 8px 0;
+  transition: color 0.3s ease;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #1089d3 0%, #12b1d1 100%);
+  transition: width 0.3s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: #1089d3;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%;
+}
+
+/* Desktop login button */
+.navbar-auth-button {
+  background: linear-gradient(135deg, #1089d3 0%, #12b1d1 100%);
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 600;
+  padding: 12px 32px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 4px 12px rgba(16, 137, 211, 0.2);
+}
+
+.navbar-auth-button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 16px rgba(16, 137, 211, 0.3);
+}
+
+  /* New notification dot style */
+  .nav-notification-dot {
+    position: absolute;
+    top: -2px;
+    right: -2px;
+    width: 10px;
+    height: 10px;
+    background-color: #ff4d4d;
+    border-radius: 50%;
+    border: 2px solid white;
+    z-index: 10;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    animation: bounce 0.5s infinite alternate;
+  }
+  
+  .navbar-auth-button {
+      position: relative; /* Ensure dot is relative to this button */
+  }
+  
+  @keyframes bounce {
+    from { transform: translateY(0); }
+    to { transform: translateY(-3px); }
+  }
+
+/* Hamburger menu – updated for perfect X */
+.hamburger-menu {
+  display: none;
+  position: relative;
+  width: 32px;
+  height: 32px;
+  cursor: pointer;
+}
+
+.hamburger-line {
+  position: absolute;
+  left: 50%;
+  width: 24px;
+  height: 3px;
+  background: linear-gradient(90deg, #1089d3 0%, #12b1d1 100%);
+  border-radius: 2px;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+  transform: translateX(-50%);
+}
+
+/* Top, middle, bottom initial positions */
+.hamburger-line:nth-child(1) {
+  top: 9px;
+}
+
+.hamburger-line:nth-child(2) {
+  top: 15px;
+}
+
+.hamburger-line:nth-child(3) {
+  top: 21px;
+}
+
+/* Active (X) state */
+.hamburger-menu.active .hamburger-line:nth-child(1) {
+  transform: translateX(-50%) rotate(45deg);
+  top: 15px;
+}
+
+.hamburger-menu.active .hamburger-line:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger-menu.active .hamburger-line:nth-child(3) {
+  transform: translateX(-50%) rotate(-45deg);
+  top: 15px;
+}
+
+/* Mobile menu */
+.mobile-menu {
+  display: none;
+  flex-direction: column;
+  gap: 20px;
+  padding: 30px 40px;
+  background: linear-gradient(180deg, #f4f7fb 0%, #ffffff 100%);
+  border-radius: 0 0 20px 20px;
+  box-shadow: 0 8px 20px rgba(16, 137, 211, 0.1);
+}
+
+.mobile-menu.active {
+  display: flex;
+}
+
+.mobile-nav-link {
+  font-size: 18px;
+  font-weight: 500;
+  color: #000000;
+  text-decoration: none;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(16, 137, 211, 0.1);
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.mobile-nav-link:hover {
+  color: #1089d3;
+}
+
+.mobile-login-button {
+  background: linear-gradient(135deg, #1089d3 0%, #12b1d1 100%);
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 600;
+  padding: 14px 0;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  text-align: center;
+  margin-top: 10px;
+}
+
+/* Optional content styles if you reuse hero in React */
+.content-section {
+  max-width: 1400px;
+  margin: 60px auto;
+  padding: 0 40px;
+}
+
+.hero-section {
+  text-align: center;
+  padding: 80px 20px;
+  background: linear-gradient(180deg, #ffffff 0%, #f4f7fb 100%);
+  border-radius: 20px;
+  box-shadow: 0 4px 20px rgba(16, 137, 211, 0.08);
+}
+
+.hero-title {
+  font-size: 48px;
+  font-weight: 700;
+  background: linear-gradient(135deg, #1089d3 0%, #12b1d1 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 20px;
+}
+
+.hero-subtitle {
+  font-size: 20px;
+  color: #aaaaaa;
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  .navbar {
+    grid-template-columns: 1fr auto; /* Logo and Hamburger only */
+    padding: 16px 24px;
+  }
+
+  .nav-links,
+  .navbar-auth-button {
+    display: none;
+  }
+
+  .hamburger-menu {
+    display: flex;
+    justify-self: end;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Previous styles covered by 992px breakpoint, keeping specific adjustments if needed */
+  .content-section {
+    padding: 0 24px;
+    margin: 40px auto;
+  }
+
+  .hamburger-menu {
+    display: flex;
+  }
+
+  .content-section {
+    padding: 0 24px;
+    margin: 40px auto;
+  }
+
+  .hero-section {
+    padding: 60px 20px;
+  }
+
+  .hero-title {
+    font-size: 36px;
+  }
+
+  .hero-subtitle {
+    font-size: 18px;
+  }
+}
