@@ -1,7 +1,7 @@
 import React from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import "./App.css";
-import HomePage from "./pages/HomePage/HomePage";
+import HomePage from "./Pages/HomePage/HomePage";
 import AboutPage from "./Pages/AboutPage/AboutPage";
 import ChatBotPage from "./Pages/ChatBotPage/ChatBotPage";
 import TutorPage from "./Pages/TutorPage/TutorPage";
@@ -23,7 +23,7 @@ import AdminPage from "./Pages/AdminPage/AdminPage";
 import AdminSignup from "./Pages/AdminPage/AdminSignup";
 import AdminLogin from "./Pages/AdminPage/AdminLogin";
 import AdminProtectedRoute from "./Components/AdminProtectedRoute";
-import GlobalAuthHandler from "./components/GlobalAuthHandler/GlobalAuthHandler";
+import GlobalAuthHandler from "./Components/GlobalAuthHandler/GlobalAuthHandler";
 
 function App() {
   return (
